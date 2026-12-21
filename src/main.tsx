@@ -22,9 +22,11 @@ if (!rootElement) {
   throw new Error('Root element #root was not found in index.html');
 }
 
+const basename = import.meta.env.BASE_URL.replace(/\/$/u, '') || '/';
+
 createRoot(rootElement).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <App />
     </BrowserRouter>
   </StrictMode>,

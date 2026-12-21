@@ -71,3 +71,19 @@
 - **Decision & justification:** Только реализованное — сегодня нужен готовый вариант, остальное доделаю завтра; inline-спеки — уменьшение количества файлов; реальный API — чтобы как у пользователя.
 - **Concepts explained:** Ролевые локаторы (`getByRole`), `webServer` в конфиге собирает и запускает preview-сборку, `expect`-ожидания вместо фиксированных таймаутов, авто-retry, почему реальный API может давать нестабильность.
 - **TODO:** Написать spec, убрать `example.spec.ts`, прогнать `pnpm e2e`; завтра — пагинация/поиск/деталь и расширение E2E.
+
+## 2026-12-11 — Стратегия unit-тестов
+
+- **Did:** Выбран подход к unit-тестам: Vitest + RTL, компоненты/страницы рендерятся в `MemoryRouter`; сеть мокается на уровне модуля `src/api/characters.ts` через `vi.mock` (не через мок `fetch`).
+- **Options considered:** уровень мока — модуль API (`vi.mock('../api/characters')`) vs `fetch`/`global.fetch`; тестирование поведения через RTL-запросы по ролям/тексту vs проверки деталей реализации. Критерии: изоляция от сети и скорости, читаемость, насколько тесты переживут рефакторинг, покрытие (заметка: `vi.mock` подменяет модуль целиком, поэтому `api/characters.ts` этим моком не покрывается — для него нужен отдельный тест с моком `fetch`). Чтение: Vitest docs, RTL docs, `docs/README.md` → Unit testing strategy, `docs/TASK.md` → Feature 8.
+- **Decision & justification:** Vitest + RTL с моком модуля `characters.ts` через `vi.mock` — тестируем то, что видит пользователь, и делаем тесты чище.
+- **Concepts explained:** `vi.mock` хоистится и заменяет модуль для всех импортов; `vi.mocked`/типизация моков без `any`; `MemoryRouter` с `initialEntries` для проверки URL/редиректов; асинхронные `findBy*` и `act`; что значат пороги покрытия (statements 80%, branch/function/line 50%).
+- **TODO:** Написать тесты на существующее (список, About, 404, роутинг) + отдельный тест `api/characters.ts`; расширить после пагинации/поиска/детали.
+
+## 2026-12-11 — Деплой на GitHub Pages
+
+- **Did:** Выбран GitHub Pages: сборка с `base=/rs-react-2027/`, `BrowserRouter` с `basename` из `import.meta.env.BASE_URL`, копия `dist/index.html` → `dist/404.html` для SPA-fallback, workflow `.github/workflows/deploy.yml` (сборка и `deploy-pages`) на push в `routing_Ulya10`.
+- **Options considered:** Хостинги: GitHub Pages vs Vercel vs Netlify. Для Pages: сборка под подпуть `/rs-react-2027/` + `404.html` + `basename` vs `HashRouter` (не требует fallback, но меняет выбранную URL-схему на `/#/characters/...`). Критерии: стабильность доступности, поддержка глубоких ссылок и перезагрузок, сохранение гибридной URL-схемы, неизменность локального E2E, объём настройки. Чтение: Vite docs (base/shared options), GitHub Pages (custom 404), actions/configure-pages, actions/deploy-pages; `docs/TASK.md` → Technical #5.
+- **Decision & justification:** GitHub Pages — Vercel и Netlify работают нестабильно.
+- **Concepts explained:** Project site на подпути и `base`; зачем `basename` в `BrowserRouter`; SPA-fallback через `404.html` (статус 404 при отдаче, но приложение поднимается); права workflow (`pages: write`, `id-token: write`) и environment `github-pages`; запасной вариант Netlify без изменений кода (обычный `pnpm build` с base `/` + rewrite на `index.html`).
+- **TODO:** Включить Pages (Source: GitHub Actions), при необходимости разрешить ветку `routing_Ulya10` в Environments → `github-pages`, проверить деплой, добавить живую ссылку в PR.
