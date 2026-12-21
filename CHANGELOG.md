@@ -47,3 +47,19 @@
 - **Decision & justification:** Список на `/characters` с редиректом с `/`, деталь дочерним `:id`; имена без `Page` — «лучше убери page везде». (Исходный сиблинг-вариант отклонён студентом как ошибочный.)
 - **Concepts explained:** Вложенные маршруты и `Outlet` (children рендерятся в родителе, поэтому список остаётся видимым); index-маршрут и `Navigate` для редиректа; зачем `BrowserRouter` в `main`, а не в `App` (тестируемость в `MemoryRouter`); `Outlet` обязателен в родителе, иначе дочерние маршруты не видны.
 - **TODO:** Наполнять страницы; решить правила пагинации/поиска и сброса `page=1`; E2E scope.
+
+## 2026-12-11 — Контракт API-клиента
+
+- **Did:** (решение принято; файл `src/api/characters.ts` ещё не написан) `getCharacters({ page, name, signal })` и `getCharacter(id, signal)` возвращают размеченный результат `{ ok: true, data } | { ok: false, error: string }` и принимают `AbortSignal`, который передаётся в `fetch`.
+- **Options considered:** (1) при ошибке `throw new Error` vs размеченный результат `ok/error`; (2) принимать `AbortSignal` vs игнорировать устаревшие ответы флагом в эффекте. Критерии: где живёт обработка ошибок, тестируемость с моками, риск необработанной ошибки, чистота кода; отмена при размонтировании/смене страницы и поиска, объём кода в эффекте, тестируемость. Чтение: MDN Using Fetch, `Response.ok`, `AbortSignal`; TS discriminated unions; React `useEffect` → Fetching data; `docs/TASK.md` → Features 3–5, 8.
+- **Decision & justification:** Размеченный результат (`ok`) — для чистоты кода; `AbortSignal` — для устранения race condition.
+- **Concepts explained:** `unknown` в `catch` и сведение к строке; `AbortError` при отмене — не ошибка пользователю; различие HTTP-ошибки/404/пустого `results`/сетевого сбоя; почему оборачивать `fetch` в `try/catch` даже в варианте B; `signal` в зависимостях эффекта и в cleanup.
+- **TODO:** Реализовать `src/api/characters.ts`; затем список и деталь.
+
+## 2026-12-11 — Загрузка списка: логика в Characters
+
+- **Did:** (решение принято; код ещё не написан) Загрузка списка размещается прямо в `src/pages/Characters.tsx`: `useSearchParams` для `page`/`search`, `useState` для data/loading/error, `useEffect` с `getCharacters` и `AbortController`; отдельный хук не вводится.
+- **Options considered:** (A) всё в `Characters`; (B) хук `useCharacters(page, search)` + URL в странице; (C) хук сам читает и валидирует `useSearchParams` и отдаёт data/loading/error. Критерии: переиспользование (деталь), тестируемость в RTL/`renderHook` с моками, где живут правила URL (`page>=1`, сброс `page=1` при смене поиска), размер компонента и лишние абстракции, число файлов. Чтение: React — Reusing Logic with Custom Hooks, useEffect, Fetching data; `docs/router.md` → Hooks (`useSearchParams`), Basic Routing (URL values); `docs/README.md` → Unit testing strategy.
+- **Decision & justification:** Вариант A — хорошо, что всё на виду, хук избыточен.
+- **Concepts explained:** Разница между локальным состоянием загрузки и состоянием в URL; как `AbortController` связан с cleanup эффекта; что дают варианты B/C и чем платят; где проверять `signal.aborted`, чтобы не показывать отмену как ошибку.
+- **TODO:** Реализовать загрузку списка в `Characters`; затем пагинация/поиск в URL; тесты.
