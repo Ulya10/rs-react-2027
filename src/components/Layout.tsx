@@ -1,10 +1,17 @@
-import { Outlet } from 'react-router';
+import { NavLink, Outlet } from 'react-router';
 
 export function Layout() {
   return (
     <div>
-      <h1>Layout</h1>
-      <Outlet />
+      <header>
+        <nav aria-label="Main navigation">
+          <NavLink to="/characters">Characters</NavLink>
+          <NavLink to="/about">About</NavLink>
+        </nav>
+      </header>
+      <main>
+        <Outlet />
+      </main>
     </div>
   );
 }
