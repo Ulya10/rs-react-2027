@@ -1,3 +1,4 @@
+import { getCartCount, getCartTotal } from '../store/useCartStore';
 import type { CartItem } from '../types/types';
 
 type CartSummaryProps = {
@@ -6,8 +7,8 @@ type CartSummaryProps = {
 };
 
 export function CartSummary({ items, onClear }: CartSummaryProps) {
-  const total = items.reduce((sum, item) => sum + item.product.price * item.qty, 0);
-  const itemCount = items.reduce((sum, item) => sum + item.qty, 0);
+  const total = getCartTotal(items);
+  const itemCount = getCartCount(items);
 
   if (items.length === 0) return null;
 

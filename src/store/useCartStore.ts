@@ -10,6 +10,18 @@ export type CartState = {
   clearCart: () => void;
 };
 
+export function getCartCount(items: CartItem[]): number {
+  return items.reduce((sum, item) => sum + item.qty, 0);
+}
+
+export function getCartTotal(items: CartItem[]): number {
+  return items.reduce((sum, item) => sum + item.product.price * item.qty, 0);
+}
+
+export const selectCartCount = (state: CartState) => getCartCount(state.items);
+
+export const selectCartTotal = (state: CartState) => getCartTotal(state.items);
+
 export const useCartStore = create<CartState>()(
   persist(
     (set) => ({

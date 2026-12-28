@@ -1,10 +1,10 @@
-import { useCartStore } from '../store/useCartStore';
+import { selectCartCount, useCartStore } from '../store/useCartStore';
 type CartButtonProps = {
   onClick: () => void;
 };
 
 export function CartButton({ onClick }: CartButtonProps) {
-  const itemCount = useCartStore((state) => state.items.reduce((sum, item) => sum + item.qty, 0));
+  const itemCount = useCartStore(selectCartCount);
 
   return (
     <button className="cart-button" onClick={onClick}>

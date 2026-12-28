@@ -31,3 +31,19 @@
 - **Decision & justification:** `persist` middleware — этот инструмент удобнее; элемент корзины — `{ product, qty }` (уточнение ранее залогированного снимка).
 - **Concepts explained:** —
 - **TODO:** обернуть `useCartStore` в `persist` (`key`, `partialize`, `version`/`migrate`), прогнать `pnpm format:fix`, селекторы count/total, подключить стор в `ProductCard`/`CartFlyout`.
+
+## 2026-12-22 — Стратегия unit-тестов (Vitest + RTL)
+
+- **Did:** Выбрана стратегия тестирования; тесты и вынесение count/total в селекторы ещё не начаты.
+- **Options considered:** юнит-тесты функций стора (actions/селекторы) vs RTL-тесты через компоненты; `persist` через `localStorage` vs только E2E; тема через `ThemeToggle` + тест ошибки `useTheme` вне провайдера vs только UI; count/total вынести в селекторы vs оставить inline; сброс стора и `localStorage` в `beforeEach`. Критерии — скорость и изоляция, поведение vs реализация, покрытие веток, без дублирования E2E. Чтение: `docs/TASK.md` Feature 8, `docs/README.md` → Vitest/RTL, `docs/state-management.md` → Zustand Testing.
+- **Decision & justification:** юнит-тесты для функций стора + RTL для компонентов — нужны оба: юнит-тесты быстрые, RTL проверяют действия на компонентах; `persist` — юнитами через `localStorage` — быстрее и изолированнее; тема — через `ThemeToggle` + тест ошибки `useTheme` вне провайдера; count/total — вынести в отдельные функции в сторе и покрыть отдельно.
+- **Concepts explained:** —
+- **TODO:** вынести селекторы count/total в `useCartStore.ts` и перевести на них `CartButton`/`CartSummary`; тесты стора/`persist`, компонентов, темы; сброс состояния и `localStorage` между тестами.
+
+## 2026-12-22 — E2E scope и структура (Playwright)
+
+- **Did:** Выбраны сценарии и структура E2E-тестов; спеки ещё не написаны.
+- **Options considered:** обязательный минимум Feature 9 vs расширенный набор (удаление товара, очистка корзины, пустая корзина, закрытие flyout); reload как проверка «cart persists across navigation» в SPA без router; один файл inline vs два файла по доменам vs page-object/helper-функции; локаторы по ролям и доступным именам vs `data-testid` vs CSS; изоляция через `beforeEach` + `localStorage.clear()`, удаление шаблонного `e2e/example.spec.ts`. Критерии — проверка пользовательского поведения на собранном приложении, независимость тестов, читаемость и устойчивость локаторов. Чтение: `docs/TASK.md` Feature 9, `docs/README.md` → Playwright.
+- **Decision & justification:** обязательный минимум — в SPA без react-router reload достаточно; два файла по доменам без page object — для удобства; локаторы по ролям и доступным именам — отражают поведение пользователя; в `beforeEach` очистка `localStorage`, шаблон удалить.
+- **Concepts explained:** —
+- **TODO:** написать `e2e/cart.spec.ts` и `e2e/theme.spec.ts`, удалить `e2e/example.spec.ts`, прогнать `pnpm e2e`.
