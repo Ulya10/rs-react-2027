@@ -47,3 +47,11 @@
 - **Decision & justification:** обязательный минимум — в SPA без react-router reload достаточно; два файла по доменам без page object — для удобства; локаторы по ролям и доступным именам — отражают поведение пользователя; в `beforeEach` очистка `localStorage`, шаблон удалить.
 - **Concepts explained:** —
 - **TODO:** написать `e2e/cart.spec.ts` и `e2e/theme.spec.ts`, удалить `e2e/example.spec.ts`, прогнать `pnpm e2e`.
+
+## 2026-12-28 — Rationale: Context vs store (Feature 6)
+
+- **Did:** Сформулировано письменное обоснование разделения темы и корзины; код не менялся.
+- **Options considered:** тема и корзина в Context vs тема в Context, корзина в Zustand-сторе. Критерии — частота изменений, число потребителей, наличие селективной подписки, частичные обновления. Чтение: `docs/context-api.md` → Understanding Context API, `docs/state-management.md`.
+- **Decision & justification:** Тема — в Context: она меняется редко и затрагивает все компоненты, которые должны перерисоваться. Корзина — в store: при изменении значения контекста перерисовываются все его потребители, селективной подписки нет; корзина же меняется часто, и Context вызывал бы перерисовку всего приложения, что плохо для производительности. Partial updates — один из основных смыслов React: перерисовывать только то, что меняется, не затрагивая остальное.
+- **Concepts explained:** —
+- **TODO:** деплой на GitHub Pages, PR `state-management_Ulya10` → `state-management`.
