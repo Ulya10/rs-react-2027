@@ -1,5 +1,8 @@
+import { CartFlyout } from './components/CartFlyout';
 import { Header } from './components/Header';
 import { ProductList } from './components/ProductList';
+import { ThemeProvider } from './context/ThemeContext';
+import { useState } from 'react';
 
 /**
  * Placeholder starting point.
@@ -11,10 +14,13 @@ import { ProductList } from './components/ProductList';
  */
 
 export function App() {
+  const [isCartOpen, setIsCartOpen] = useState(false);
+
   return (
-    <>
-      <Header />
+    <ThemeProvider>
+      <Header onCartClick={() => setIsCartOpen(true)} />
       <ProductList />
-    </>
+      <CartFlyout isOpen={isCartOpen} onClose={() => setIsCartOpen(false)} />
+    </ThemeProvider>
   );
 }

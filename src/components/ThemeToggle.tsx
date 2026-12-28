@@ -1,3 +1,7 @@
+import { useTheme } from '../context/ThemeContext';
+
 export function ThemeToggle() {
-  return <button>ThemeToggle</button>;
+  const { theme, toggleTheme } = useTheme();
+
+  return <button onClick={toggleTheme}>{theme === 'light' ? '🌙' : '☀️'}</button>;
 }
