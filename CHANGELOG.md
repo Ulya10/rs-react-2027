@@ -55,3 +55,11 @@
 - **Decision & justification:** Тема — в Context: она меняется редко и затрагивает все компоненты, которые должны перерисоваться. Корзина — в store: при изменении значения контекста перерисовываются все его потребители, селективной подписки нет; корзина же меняется часто, и Context вызывал бы перерисовку всего приложения, что плохо для производительности. Partial updates — один из основных смыслов React: перерисовывать только то, что меняется, не затрагивая остальное.
 - **Concepts explained:** —
 - **TODO:** деплой на GitHub Pages, PR `state-management_Ulya10` → `state-management`.
+
+## 2026-12-28 — Деплой: GitHub Pages
+
+- **Did:** Выбран хостинг GitHub Pages; добавлен `.github/workflows/deploy.yml` с trigger на `state-management_Ulya10`, сборкой `vite build --base=/rs-react-2027/` и деплоем через `actions/deploy-pages`.
+- **Options considered:** GitHub Pages (переиспользовать workflow из `routing_Ulya10`, поменять trigger на `state-management_Ulya10`, `base=/rs-react-2027/`) vs Netlify/Vercel (отдельный URL, Task 2 деплой не трогается). Критерии — что уже настроено, один URL Pages на репозиторий и затирание деплоя Task 2, `base`/SPA fallback, простота получения ссылки. Чтение: `docs/TASK.md` Technical Requirements п.5, GitHub Pages docs.
+- **Decision & justification:** GitHub Pages — как в Task 2; затирание деплоя Task 2 не важно, Task 2 деплой больше не нужен.
+- **Concepts explained:** —
+- **TODO:** включить Settings → Pages → Source = GitHub Actions, запушить ветку, проверить `https://ulya10.github.io/rs-react-2027/`, добавить ссылку в PR.
