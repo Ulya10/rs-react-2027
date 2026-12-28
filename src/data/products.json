@@ -1,0 +1,253 @@
+[
+  {
+    "id": 1,
+    "title": "Wireless Headphones Pro",
+    "price": 129.99,
+    "image": "https://fakestoreapi.com/img/61U7T1ko-VqL._AC_SX679_.jpg",
+    "category": "Electronics"
+  },
+  {
+    "id": 2,
+    "title": "Mechanical Keyboard RGB",
+    "price": 89.5,
+    "image": "https://fakestoreapi.com/img/71kve0eOLgL._AC_SX679_.jpg",
+    "category": "Electronics"
+  },
+  {
+    "id": 3,
+    "title": "Ergonomic Mouse",
+    "price": 49.99,
+    "image": "https://fakestoreapi.com/img/71nLlqlw3EL._AC_SX679_.jpg",
+    "category": "Electronics"
+  },
+  {
+    "id": 4,
+    "title": "4K Monitor 27 inch",
+    "price": 349.0,
+    "image": "https://fakestoreapi.com/img/81QpkIctqPL._AC_SX679_.jpg",
+    "category": "Electronics"
+  },
+  {
+    "id": 5,
+    "title": "USB-C Hub 7-in-1",
+    "price": 39.99,
+    "image": "https://fakestoreapi.com/img/71y336ZftjL._AC_SX679_.jpg",
+    "category": "Electronics"
+  },
+  {
+    "id": 6,
+    "title": "Webcam 1080p",
+    "price": 59.0,
+    "image": "https://fakestoreapi.com/img/61RttD8k7kL._AC_SX679_.jpg",
+    "category": "Electronics"
+  },
+  {
+    "id": 7,
+    "title": "Portable SSD 1TB",
+    "price": 119.99,
+    "image": "https://fakestoreapi.com/img/61MtTJQ9VxL._AC_SX679_.jpg",
+    "category": "Electronics"
+  },
+  {
+    "id": 8,
+    "title": "Smart Watch Series 5",
+    "price": 249.0,
+    "image": "https://fakestoreapi.com/img/71YxKONpXCL._AC_SX679_.jpg",
+    "category": "Electronics"
+  },
+
+  {
+    "id": 9,
+    "title": "Cotton T-Shirt Black",
+    "price": 19.99,
+    "image": "https://fakestoreapi.com/img/71-3HjGNDUL._AC_SY879._SX._UX._SY._UY_.jpg",
+    "category": "Clothing"
+  },
+  {
+    "id": 10,
+    "title": "Slim Fit Jeans",
+    "price": 59.99,
+    "image": "https://fakestoreapi.com/img/71YFcO1mqaL._AC_UL625_.jpg",
+    "category": "Clothing"
+  },
+  {
+    "id": 11,
+    "title": "Running Sneakers",
+    "price": 89.0,
+    "image": "https://fakestoreapi.com/img/61pH5JzTbTL._AC_UL625_.jpg",
+    "category": "Clothing"
+  },
+  {
+    "id": 12,
+    "title": "Winter Jacket",
+    "price": 149.5,
+    "image": "https://fakestoreapi.com/img/71li5ujwlWG._AC_SX679_.jpg",
+    "category": "Clothing"
+  },
+  {
+    "id": 13,
+    "title": "Wool Sweater",
+    "price": 69.99,
+    "image": "https://fakestoreapi.com/img/71zWy4z-dML._AC_UL625_.jpg",
+    "category": "Clothing"
+  },
+  {
+    "id": 14,
+    "title": "Baseball Cap",
+    "price": 14.99,
+    "image": "https://fakestoreapi.com/img/618npvvQUQL._AC_UL625_.jpg",
+    "category": "Clothing"
+  },
+
+  {
+    "id": 15,
+    "title": "Coffee Maker Deluxe",
+    "price": 79.99,
+    "image": "https://fakestoreapi.com/img/61OFU7fS+LL._AC_SX679_.jpg",
+    "category": "Home"
+  },
+  {
+    "id": 16,
+    "title": "Stainless Steel Kettle",
+    "price": 34.5,
+    "image": "https://fakestoreapi.com/img/61KNRjT3cLL._AC_SX679_.jpg",
+    "category": "Home"
+  },
+  {
+    "id": 17,
+    "title": "Ceramic Mug Set 4 pcs",
+    "price": 24.99,
+    "image": "https://fakestoreapi.com/img/51DfMy4H+LL._AC_SX679_.jpg",
+    "category": "Home"
+  },
+  {
+    "id": 18,
+    "title": "Chef Knife 8 inch",
+    "price": 44.0,
+    "image": "https://fakestoreapi.com/img/61g6u1wAfIL._AC_SX679_.jpg",
+    "category": "Home"
+  },
+  {
+    "id": 19,
+    "title": "Cutting Board Bamboo",
+    "price": 18.99,
+    "image": "https://fakestoreapi.com/img/61j6a3If+OL._AC_SX679_.jpg",
+    "category": "Home"
+  },
+  {
+    "id": 20,
+    "title": "Blender Pro 1000W",
+    "price": 69.0,
+    "image": "https://fakestoreapi.com/img/71kH35G+GkL._AC_SX679_.jpg",
+    "category": "Home"
+  },
+
+  {
+    "id": 21,
+    "title": "Clean Code",
+    "price": 39.99,
+    "image": "https://fakestoreapi.com/img/71xMG+LzSQL._AC_SX679_.jpg",
+    "category": "Books"
+  },
+  {
+    "id": 22,
+    "title": "The Pragmatic Programmer",
+    "price": 44.5,
+    "image": "https://fakestoreapi.com/img/71V5Ch0PxML._AC_SX679_.jpg",
+    "category": "Books"
+  },
+  {
+    "id": 23,
+    "title": "Design Patterns",
+    "price": 54.99,
+    "image": "https://fakestoreapi.com/img/61IBBVJvSDL._AC_SY879_.jpg",
+    "category": "Books"
+  },
+  {
+    "id": 24,
+    "title": "JavaScript The Good Parts",
+    "price": 29.99,
+    "image": "https://fakestoreapi.com/img/61sin2Xw4aL._AC_SX679_.jpg",
+    "category": "Books"
+  },
+
+  {
+    "id": 25,
+    "title": "Yoga Mat Premium",
+    "price": 29.99,
+    "image": "https://fakestoreapi.com/img/61U7T1ko-VqL._AC_SX679_.jpg",
+    "category": "Sports"
+  },
+  {
+    "id": 26,
+    "title": "Dumbbells Set 10kg",
+    "price": 79.0,
+    "image": "https://fakestoreapi.com/img/71nLlqlw3EL._AC_SX679_.jpg",
+    "category": "Sports"
+  },
+  {
+    "id": 27,
+    "title": "Resistance Bands 5 pcs",
+    "price": 19.99,
+    "image": "https://fakestoreapi.com/img/61U7T1ko-VqL._AC_SX679_.jpg",
+    "category": "Sports"
+  },
+  {
+    "id": 28,
+    "title": "Water Bottle 1L",
+    "price": 12.99,
+    "image": "https://fakestoreapi.com/img/71kve0eOLgL._AC_SX679_.jpg",
+    "category": "Sports"
+  },
+
+  {
+    "id": 29,
+    "title": "Leather Wallet",
+    "price": 49.99,
+    "image": "https://fakestoreapi.com/img/61zno2PRQ+L._AC_SX679_.jpg",
+    "category": "Accessories"
+  },
+  {
+    "id": 30,
+    "title": "Sunglasses Polarized",
+    "price": 89.0,
+    "image": "https://fakestoreapi.com/img/61BprfNh5pL._AC_UL625_.jpg",
+    "category": "Accessories"
+  },
+
+  {
+    "id": 31,
+    "title": "Green Peas Classic",
+    "price": 2.49,
+    "image": "https://fakestoreapi.com/img/61RttD8k7kL._AC_SX679_.jpg",
+    "category": "Canned Goods"
+  },
+  {
+    "id": 32,
+    "title": "Young Peas Premium",
+    "price": 3.99,
+    "image": "https://fakestoreapi.com/img/71y336ZftjL._AC_SX679_.jpg",
+    "category": "Canned Goods"
+  },
+  {
+    "id": 33,
+    "title": "Peas and Carrots Mix",
+    "price": 2.99,
+    "image": "https://fakestoreapi.com/img/81QpkIctqPL._AC_SX679_.jpg",
+    "category": "Canned Goods"
+  },
+  {
+    "id": 34,
+    "title": "Low Sodium Peas",
+    "price": 3.29,
+    "image": "https://fakestoreapi.com/img/61KNRjT3cLL._AC_SX679_.jpg",
+    "category": "Canned Goods"
+  },
+  {
+    "id": 35,
+    "title": "Organic Sweet Peas",
+    "price": 4.49,
+    "image": "https://fakestoreapi.com/img/51DfMy4H+LL._AC_SX679_.jpg",
+    "category": "Canned Goods"
+  }
+]
