@@ -3,16 +3,9 @@ import { ProductCard } from './ProductCard';
 
 export function ProductList() {
   return (
-    <div>
+    <div className="product-list">
       {products.map((item) => (
-        <ProductCard
-          key={item.id}
-          id={item.id}
-          title={item.title}
-          category={item.category}
-          price={item.price}
-          image={item.image}
-        />
+        <ProductCard key={item.id} product={item} />
       ))}
     </div>
   );
