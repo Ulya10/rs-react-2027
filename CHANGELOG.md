@@ -63,3 +63,10 @@
 - **Decision & justification:** GitHub Pages — как в Task 2; затирание деплоя Task 2 не важно, Task 2 деплой больше не нужен.
 - **Concepts explained:** —
 - **TODO:** включить Settings → Pages → Source = GitHub Actions, запушить ветку, проверить `https://ulya10.github.io/rs-react-2027/`, добавить ссылку в PR.
+
+## 2026-12-28 — Note: деплой через шаблонный workflow модулей
+
+- **Did:** Удалён собственный `.github/workflows/deploy.yml`; он падал без запуска шагов и конфликтовал с шаблонным деплоем. Деплой Task 3 выполняет workflow `Deploy course modules to Pages` из `main` (запускается на `workflow_run` после успешного CI): собирает ветку `state-management_*` с `--base=/rs-react-2027/state-management/` и публикует в `https://ulya10.github.io/rs-react-2027/state-management/`. Корень `/rs-react-2027/` — это 404-страница, скопированная из сборки `routing` (отсюда ошибка `<Router basename="/rs-react-2027/routing">`), а Task 2 живёт на `/rs-react-2027/routing/`.
+- **Decision & justification:** Хостинг остаётся GitHub Pages (решение выше); используется штатный workflow шаблона из `main`, отдельный deploy-workflow не нужен.
+- **Concepts explained:** —
+- **TODO:** добавить в PR ссылку `https://ulya10.github.io/rs-react-2027/state-management/`.
